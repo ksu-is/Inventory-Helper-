@@ -1,20 +1,51 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Inventory</title>
-</head>
-<body>
-    <h1>Inventory Management</h1>
+{% extends "base.html" %}
+{% block title %}Inventory | Inventory Manager{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Add Inventory Item</h2>
+    <p class="muted">Enter a product and its starting stock level.</p>
+    <form method="POST" action="{{ url_for('inventory') }}">
+        <div class="fields">
+            <div>
+                <label for="item_name">Item name</label>
+                <input id="item_name" name="item_name" type="text" maxlength="150" required>
+            </div>
+            <div>
+                <label for="quantity">Starting quantity</label>
+                <input id="quantity" name="quantity" type="number" min="0" step="1" required>
+            </div>
+            <div>
+                <label for="unit_price">Unit price ($)</label>
+                <input id="unit_price" name="unit_price" type="number" min="0" step="0.01" required>
+            </div>
+        </div>
+        <button type="submit">Add Item</button>
+    </form>
+</section>
 
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/inventory">Inventory</a> |
-        <a href="/sales">Sales</a> |
-        <a href="/reports">Reports</a>
-    </nav>
-
+<section class="panel">
     <h2>Current Inventory</h2>
-    <p>View and manage your current stock levels.</p>
-
-</body>
-</html>
+    {% if inventory_items %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Item ID</th><th>Item</th><th>Quantity in Stock</th><th>Unit Price</th><th>Added</th></tr>
+            </thead>
+            <tbody>
+                {% for item in inventory_items %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ "%.2f"|format(item.unit_price) }}</td>
+                    <td>{{ item.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">No inventory items have been added yet.</div>
+    {% endif %}
+</section>
+{% endblock %}
