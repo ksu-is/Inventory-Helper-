@@ -1,20 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Sales | Inventory Manager{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Record a Sale</h2>
+    <p class="muted">Choose an item and enter the quantity sold. The system will calculate the sale total and reduce inventory automatically.</p>
+    {% if inventory_items %}
+    <form method="POST" action="{{ url_for('sales') }}">
+        <div class="fields">
+            <div>
+                <label for="item_id">Inventory item</label>
+                <select id="item_id" name="item_id" required>
+                    <option value="">Select an item</option>
+                    {% for item in inventory_items %}
+                    <option value="{{ item.id }}">{{ item.item_name }} — {{ item.quantity }} available (${{ "%.2f"|format(item.unit_price) }} each)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="quantity">Quantity sold</label>
+                <input id="quantity" name="quantity" type="number" min="1" step="1" required>
+            </div>
+        </div>
+        <button type="submit">Save Sale</button>
+    </form>
+    {% else %}
+    <div class="empty">There are no items in stock available to sell. Add inventory first.</div>
+    {% endif %}
+</section>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Reports</title>
-</head>
-<body>
-    <h1>Inventory Reports</h1>
-
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/inventory">Inventory</a> |
-        <a href="/sales">Sales</a> |
-        <a href="/reports">Reports</a>
-    </nav>
-
-    <h2>Reports and Analytics</h2>
-    <p>View inventory trends, sales history, and restocking predictions.</p>
-
-</body>
+<section class="panel">
+    <h2>Sales History</h2>
+    {% if sales_records %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Sale ID</th><th>Date</th><th>Item</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+                {% for sale in sales_records %}
+                <tr>
+                    <td>{{ sale.id }}</td>
+                    <td>{{ sale.sale_date }}</td>
+                    <td>{{ sale.item_name }}</td>
+                    <td>{{ sale.quantity }}</td>
+                    <td>${{ "%.2f"|format(sale.unit_price) }}</td>
+                    <td>${{ "%.2f"|format(sale.total) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">No sales have been recorded yet.</div>
+    {% endif %}
+</section>
+{% endblock %}
