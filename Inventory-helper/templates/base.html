@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Inventory Manager{% endblock %}</title>
+    <style>
+        :root { font-family: Arial, sans-serif; color: #202938; background: #f4f6f9; }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header { background: #172b4d; color: white; padding: 20px 5%; }
+        header h1 { margin: 0 0 12px; font-size: 1.5rem; }
+        nav { display: flex; flex-wrap: wrap; gap: 18px; }
+        nav a { color: #e8eef8; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        main { width: min(1100px, 92%); margin: 28px auto; }
+        .panel { background: white; padding: 22px; border-radius: 10px; margin-bottom: 22px; box-shadow: 0 2px 8px #172b4d12; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+        .stat { background: #eef3fa; border-radius: 8px; padding: 18px; }
+        .stat strong { display: block; font-size: 1.6rem; margin-top: 8px; }
+        h2 { margin-top: 0; }
+        form .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd3df; border-radius: 6px; font: inherit; }
+        button, .button { display: inline-block; background: #2459a6; color: white; border: 0; border-radius: 6px; padding: 10px 16px; margin-top: 14px; cursor: pointer; text-decoration: none; font: inherit; }
+        button:hover, .button:hover { background: #194680; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 11px; border-bottom: 1px solid #e5e9ef; }
+        th { background: #f1f4f8; }
+        .table-wrap { overflow-x: auto; }
+        .muted { color: #687386; }
+        .empty { padding: 18px; text-align: center; color: #687386; }
+        footer { text-align: center; color: #687386; padding: 20px; }
+        @media (max-width: 600px) { header { padding: 18px 4%; } main { width: 94%; } .panel { padding: 16px; } }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Inventory Management System</h1>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('inventory') }}">Inventory</a>
+        <a href="{{ url_for('sales') }}">Sales</a>
+        <a href="{{ url_for('reports') }}">Reports</a>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>Inventory Management System</footer>
+</body>
+</html>
