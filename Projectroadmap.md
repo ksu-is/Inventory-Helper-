@@ -3,9 +3,9 @@ Completed - Create read me and road map documentation
 Completed - Evaluate a few different existing projects
 Completed Get flask web page working 
 Completed Get all four of the planned flask web pages viewable
-Add data intake functionality
-Add data storage/ data retrieval functionality
-Add data overview functionality
+Completed Add data intake functionality
+Completed Add data storage/ data retrieval functionality
+Completed Add data overview functionality
 Finishing touches on webpages looks
 Try to upgrade data intake to allow for more data to be entered at a time
 Prepare project slideshow
