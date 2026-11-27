@@ -1,21 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Reports | Inventory Manager{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Sales Overview</h2>
+    <div class="cards">
+        <div class="stat">Number of sales<strong>{{ summary.total_sales }}</strong></div>
+        <div class="stat">Units sold<strong>{{ summary.units_sold }}</strong></div>
+        <div class="stat">Total revenue<strong>${{ "%.2f"|format(summary.total_revenue) }}</strong></div>
+    </div>
+</section>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Sales</title>
-</head>
-<body>
-    <h1>Sales Tracking</h1>
+<section class="panel">
+    <h2>Inventory Summary</h2>
+    {% if inventory_items %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Item</th><th>Quantity Remaining</th><th>Unit Price</th><th>Stock Value</th></tr></thead>
+            <tbody>
+                {% for item in inventory_items %}
+                <tr>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ "%.2f"|format(item.unit_price) }}</td>
+                    <td>${{ "%.2f"|format(item.quantity * item.unit_price) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">No inventory data is available yet.</div>
+    {% endif %}
+</section>
 
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/inventory">Inventory</a> |
-        <a href="/sales">Sales</a> |
-        <a href="/reports">Reports</a>
-    </nav>
-
-    <h2>Sales Data</h2>
-    <p>Enter and review daily, weekly, and monthly sales.</p>
-
-</body>
-</html>
+<section class="panel">
+    <h2>Recent Sales</h2>
+    {% if sales_records %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Item</th><th>Quantity</th><th>Total</th></tr></thead>
+            <tbody>
+                {% for sale in sales_records %}
+                <tr>
+                    <td>{{ sale.sale_date }}</td>
+                    <td>{{ sale.item_name }}</td>
+                    <td>{{ sale.quantity }}</td>
+                    <td>${{ "%.2f"|format(sale.total) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">No sales data is available yet.</div>
+    {% endif %}
+</section>
+{% endblock %}
