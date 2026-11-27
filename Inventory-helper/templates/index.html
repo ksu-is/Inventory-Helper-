@@ -1,22 +1,28 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Inventory Management System</title>
-</head>
-<body>
-    <h1>Inventory Management System</h1>
-
-    <p>Welcome to the inventory management system!</p>
-
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/inventory">Inventory</a> |
-        <a href="/sales">Sales</a> |
-        <a href="/reports">Reports</a>
-    </nav>
-
-    <h2>Dashboard</h2>
-    <p>View your inventory, sales, and reports.</p>
-
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Home | Inventory Manager{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Welcome</h2>
+    <p>Use this system to manage inventory, record sales, and review business activity.</p>
+    <p class="muted">Start by adding your products on the Inventory page. You can then record sales and view the updated stock levels.</p>
+    <a class="button" href="{{ url_for('inventory') }}">Manage Inventory</a>
+    <a class="button" href="{{ url_for('sales') }}">Record a Sale</a>
+</section>
+<section class="cards">
+    <div class="panel">
+        <h2>Inventory</h2>
+        <p>Add products, set starting quantities, and review current stock.</p>
+        <a href="{{ url_for('inventory') }}">Open inventory →</a>
+    </div>
+    <div class="panel">
+        <h2>Sales</h2>
+        <p>Record sales and automatically deduct sold quantities from inventory.</p>
+        <a href="{{ url_for('sales') }}">Open sales →</a>
+    </div>
+    <div class="panel">
+        <h2>Reports</h2>
+        <p>Review sales totals, units sold, revenue, and current inventory.</p>
+        <a href="{{ url_for('reports') }}">View reports →</a>
+    </div>
+</section>
+{% endblock %}
