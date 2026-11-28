@@ -8,6 +8,7 @@ Completed Add data storage/ data retrieval functionality
 Completed Add data overview functionality
 Add low inventory and restock warnings
 Finishing touches on webpages looks
+Edit sales page to better fix graph
 Try to upgrade data intake to allow for more data to be entered at a time
 Prepare project slideshow
 Prepare project presentation
